@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=0" />
+  <title>Investment Diagnosis | by 맛있는부동산</title>
+  <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+  <style>
+    :root { --bg: #ffffff; --accent: #000000; --muted: #86868b; --border: #e5e5e5; --blue: #0066cc; --risk: #ff3b30; }
+    body { margin: 0; background: var(--bg); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Malgun Gothic", sans-serif; color: var(--accent); -webkit-font-smoothing: antialiased; }
+    .container { max-width: 500px; margin: 0 auto; padding: 40px 24px; }
+    
+    #inputPage, #resultPage { width: 100%; }
+    #resultPage { display: none; }
+
+    /* Header Design - 한 줄 타이틀 최적화 */
+    .header { margin-bottom: 45px; text-align: center; }
+    .header .tag { font-size: 11px; font-weight: 800; color: var(--blue); letter-spacing: 2px; margin-bottom: 12px; display: block; }
+    .header h1 { font-size: 32px; font-weight: 700; margin: 0; letter-spacing: -1.5px; line-height: 1.2; color: #000; white-space: nowrap; }
+    .header .signature { text-align: right; margin-top: 10px; font-size: 15px; font-weight: 800; color: #222; }
+
+    /* Input Sections */
+    .section { margin-bottom: 24px; padding: 24px; border: 1.5px solid var(--border); border-radius: 16px; background: #fff; }
+    .section:focus-within { border-color: #000; }
+    .label { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 15px; display: block; }
+    select { width: 100%; padding: 12px 0; border: none; border-bottom: 1px solid #eee; background: transparent; color: #000; font-size: 17px; font-weight: 600; appearance: none; outline: none; cursor: pointer; }
+
+    .btn-main { width: 100%; padding: 22px; background: #000; color: #fff; border: none; font-size: 15px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; border-radius: 14px; cursor: pointer; margin-top: 10px; }
+
+    /* Report Frame */
+    .report-frame { background: #fff; padding: 30px; border: 2.5px solid #000; border-radius: 20px; box-shadow: 0 15px 40px rgba(0,0,0,0.08); }
+    .report-header { border-bottom: 4px solid #000; padding-bottom: 25px; margin-bottom: 35px; }
+    .score-wrap { display: flex; align-items: baseline; gap: 8px; }
+    .score-val { font-size: 78px; font-weight: 200; line-height: 1; letter-spacing: -3px; }
+    .status-tag { font-size: 26px; font-weight: 900; margin-top: 12px; color: var(--blue); }
+    
+    .analysis-item { padding: 18px 0; border-bottom: 1px solid #f2f2f2; }
+    .analysis-item b { font-size: 10px; color: var(--muted); display: block; margin-bottom: 6px; }
+    .analysis-item p { font-size: 15px; margin: 0; line-height: 1.6; font-weight: 500; word-break: keep-all; }
+    .risk-txt { color: var(--risk) !important; font-weight: 700 !important; }
+
+    .executive-opinion { background: #f8f8fa; padding: 25px; border-radius: 16px; margin: 35px 0; border-left: 6px solid #000; }
+    
+    .action-group { display: flex; gap: 12px; margin-top: 30px; }
+    .btn-save { flex: 1; padding: 20px; border: 2px solid #000; background: #fff; border-radius: 14px; font-weight: 700; cursor: pointer; }
+    .btn-contact { flex: 2; padding: 20px; background: var(--blue); color: #fff; border: none; border-radius: 14px; font-weight: 700; text-decoration: none; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="inputPage">
+      <div class="header">
+        <span class="tag">PRIVATE ASSET ADVISORY</span>
+        <h1>Investment Diagnosis</h1>
+        <div class="signature">by 맛있는부동산</div>
+      </div>
+
+      <div class="section"><label>01. Region Hierarchy (지역 급지)</label><select id="region">
+        <option value="">선택</option>
+        <option value="15"> 해운대·수영· (Core)</option>
+        <option value="11"> 동래·금정·남구 (Sub-Core)</option>
+        <option value="8"> 연제·진구·북항 (Developing)</option>
+        <option value="4">그외, 외곽 지역 (Peripheral)</option>
+      </select></div>
+
+      <div class="section"><label>02. Infrastructure (입지 가치)</label><select id="location">
+        <option value="">선택</option>
+        <option value="11">Tier 1: 초역세권 및 핵심 인프라</option>
+        <option value="8">Tier 2: 우수한 생활 편의성</option>
+        <option value="6">Tier 3: 일반 주거 환경</option>
+        <option value="2">Tier 4: 인프라 취약 지역</option>
+      </select></div>
+
+      <div class="section"><label>03. Brand & Scale (브랜드 규모)</label><select id="brand">
+        <option value="">선택</option>
+        <option value="13">Tier 1: 1군 브랜드 대단지</option>
+        <option value="10">Tier 2: 중형 브랜드 단지</option>
+        <option value="6">Tier 3: 실속형 중소 단지</option>
+        <option value="2">Tier 4: 소규모/비브랜드</option>
+      </select></div>
+
+      <div class="section"><label>04. Market Premium (프리미엄)</label><select id="premium">
+        <option value="">선택</option>
+        <option value="10">Undervalued: 무피/마피 (저평가)</option>
+        <option value="8">Initial: 초기 형성 단계</option>
+        <option value="5">Fair: 적정 시세 단계</option>
+        <option value="2">Overheated: 고점/과열 리스크</option>
+      </select></div>
+
+      <div class="section"><label>05. View & Orientation (조망권)</label><select id="view">
+        <option value="">선택</option>
+        <option value="11">Premium: 영구 조망 (바다/강)</option>
+        <option value="8">Open: 탁 트인 시티뷰</option>
+        <option value="4">Blocked: 내부/막힌 조망</option>
+      </select></div>
+
+      <div class="section"><label>06. Rent Ratio (전세가율 방어)</label><select id="rent">
+        <option value="">선택</option>
+        <option value="5">High: 매우 높음 (안정적)</option>
+        <option value="3">Mid: 보통 수준</option>
+        <option value="1">Low: 매우 낮음 (리스크)</option>
+      </select></div>
+
+      <button class="btn-main" onclick="analyze()">진단 리포트 생성</button>
+    </div>
+
+    <div id="resultPage">
+      <div id="captureArea" class="report-frame">
+        <div class="report-header">
+          <div class="score-wrap"><span class="score-val" id="resScore">0</span><span style="font-size:24px; color:#ccc;">/ 65</span></div>
+          <div id="resLevel" class="status-tag">—</div>
+          <p style="font-size:12px; color:#999; margin-top:8px; font-weight:600;">Professional Analysis by 맛있는부동산(Chef Jung)</p>
+        </div>
+        <div id="detailAnalysis"></div>
+        <div class="executive-opinion">
+          <h3 style="margin:0 0 10px 0; font-size:17px; font-weight:800;">Executive Opinion</h3>
+          <p id="resComment" style="margin:0; font-size:15px; line-height:1.7; word-break:keep-all; color:#333;"></p>
+        </div>
+      </div>
+      <div class="action-group">
+        <button class="btn-save" onclick="saveImage()">💾 저장</button>
+        <a href="tel:010-8007-3810" class="btn-contact">📞 분양권 상담 (연결)</a>
+      </div>
+      <button onclick="location.reload()" style="width:100%; background:none; border:none; color:#bbb; margin-top:20px; cursor:pointer; text-decoration:underline; font-size:13px;">Restart Analysis</button>
+    </div>
+  </div>
+
+  <script>
+    const MENTS = {
+      region: { 15: { t: "최상위 입지로 자산 가치의 하방 경직성이 매우 견고합니다.", r: false }, 11: { t: "안정적인 배후 수요로 완만한 우상향이 기대되는 지역입니다.", r: false }, 8: { t: "개발 호재에 따른 시세 탄력이 우수한 성장형 입지입니다.", r: false }, 4: { t: "환금성 저하 리스크가 존재합니다. 철저히 가격 중심으로 접근하십시오.", r: true } },
+      location: { 11: { t: "역세권의 희소성은 불황기에도 매도 우위를 점하는 핵심 경쟁력입니다.", r: false }, 8: { t: "풍부한 인프라로 임차인 확보 및 리스크 관리에 유리한 위치입니다.", r: false }, 6: { t: "실수요층이 탄탄한 입지이나 단기 상승 여력은 제한적일 수 있습니다.", r: false }, 2: { t: "인프라 결여로 인해 시세 회복력이 타 지역 대비 낮을 우려가 큽니다.", r: true } },
+      brand: { 13: { t: "1군 대단지의 브랜드 파워는 향후 지역 랜드마크 가치를 보장합니다.", r: false }, 10: { t: "우수한 인지도로 매매 회전율과 환금성이 양호할 것으로 판단됩니다.", r: false }, 6: { t: "입지 가성비에 집중한 실속형 접근이 필요한 단지입니다.", r: false }, 2: { t: "시장 조정기 시 가격 방어력이 브랜드 단지 대비 취약할 수 있습니다.", r: true } },
+      premium: { 10: { t: "안전마진이 확보된 'Bottom-Fishing' 적기로 판단됩니다.", r: false }, 8: { t: "상승 초입 단계로 선점 가치가 충분한 구간입니다.", r: false }, 5: { t: "시장 적정 가치 구간입니다. 개별 물건의 컨디션이 중요합니다.", r: false }, 2: { t: "단기 과열 양상으로 자산 손실 리스크가 매우 높은 상투 구간입니다.", r: true } },
+      view: { 11: { t: "영구 조망권은 매도 시 대체 불가능한 강력한 프리미엄 자산입니다.", r: false }, 8: { t: "개방감이 우수하여 매수 대기 수요가 풍부한 로얄 매물군입니다.", r: false }, 4: { t: "조망권의 열위는 향후 가격 감가 요인이 되므로 급매 위주로 접근하십시오.", r: true } },
+      rent: { 5: { t: "높은 전세가율은 투자금 보호 및 안정성을 보장하는 핵심 지표입니다.", r: false }, 3: { t: "전세가율이 평이하므로 입주 시점의 물량 공급량을 반드시 체크하십시오.", r: false }, 1: { t: "낮은 전세가율은 초기 비용 증가 및 자본 잠식 리스크를 동반합니다.", r: true } }
+    };
+    function analyze() {
+      const keys = ['region','location','brand','premium','view','rent'];
+      let total = 0, html = "";
+      for(let k of keys) {
+        let el = document.getElementById(k);
+        if(!el.value) { alert('모든 지표를 선택해 주십시오.'); return; }
+        let d = MENTS[k][el.value]; total += parseInt(el.value);
+        html += `<div class="analysis-item"><b>${k.toUpperCase()} STRATEGY</b><p class="${d.r ? 'risk-txt' : ''}">${d.r ? '⚠️ ' : '✓ '}${d.t}</p></div>`;
+      }
+      document.getElementById('inputPage').style.display = 'none';
+      document.getElementById('resultPage').style.display = 'block';
+      document.getElementById('resScore').innerText = total;
+      document.getElementById('detailAnalysis').innerHTML = html;
+      let lvl = "", c = "";
+      if(total >= 52) { lvl = "Strong Buy (강력 매수)"; c = "본 자산은 시장 평균 수익률을 상회할 강력한 펀더멘털을 보유하고 있습니다. 적극적인 포트폴리오 편입을 권장하는 최우량 구간입니다."; }
+      else if(total >= 40) { lvl = "Selective Buy (선별 매수)"; c = "전반적으로 안정적인 조건이나 특정 항목의 약점 보완이 필요합니다. 전문가와의 상담을 통해 리스크 헷지 전략을 수립하십시오."; }
+      else { lvl = "High Risk (관망/주의)"; c = "다수의 핵심 지표에서 자산 가치 하락 신호가 포착되었습니다. 무리한 진입은 자산 손실로 이어질 수 있으니 전문가의 정밀 진단이 시급합니다."; document.getElementById('resLevel').style.color = "#ff3b30"; }
+      document.getElementById('resLevel').innerText = lvl; document.getElementById('resComment').innerText = c;
+      window.scrollTo(0,0);
+    }
+    function saveImage() {
+      html2canvas(document.getElementById("captureArea"), { scale: 2, backgroundColor: "#ffffff" }).then(canvas => {
+        const link = document.createElement("a"); link.download = "Investment_Report_ChefJung.png";
+        link.href = canvas.toDataURL("image/png"); link.click();
+      });
+    }
+  </script>
+</body>
+</html>
