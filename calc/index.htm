@@ -234,7 +234,7 @@ function calc(){
 
             <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
                 <div class="input-field">
-                    <label>계약금 비율</label>
+                    <label>계약금 기납부금액(%)</label>
                     <div class="input-box">
                         <input id="contractRate" value="10" oninput="calc()">
                         <span class="suffix">%</span>
@@ -243,7 +243,7 @@ function calc(){
             </div>
 
             <div class="input-field">
-                <label>발코니 확장비 (총액 / 납부비율)</label>
+                <label>발코니 확장비 (총액 / 기납부금액(%)</label>
                 <div style="display:flex; gap:8px;">
                     <div class="input-box" style="flex:2">
                         <input id="expPrice" oninput="format(this)" placeholder="총액">
@@ -256,7 +256,7 @@ function calc(){
             </div>
 
             <div class="input-field">
-                <label>옵션 비용 (총액 / 납부비율)</label>
+                <label>옵션 비용 (총액 / 기납부금액(%)</label>
                 <div style="display:flex; gap:8px;">
                     <div class="input-box" style="flex:2">
                         <input id="optPrice" oninput="format(this)" placeholder="총액">
@@ -272,7 +272,7 @@ function calc(){
         <div class="result-card">
             <div>
                 <div class="section-title" style="color:#94A3B8">Estimation</div>
-                <div class="result-label">실제 준비자금(명의변경)</div>
+                <div class="result-label">실제 준비자금(명의변경시)</div>
                 <div class="main-result">
                     <span id="needOut">0</span> <small style="font-size:18px; font-weight:400; color:#94A3B8">KRW</small>
                 </div>
@@ -284,21 +284,21 @@ function calc(){
                     <span class="value" id="totalOut">0</span>
                 </div>
                 <div class="sub-row">
-                    <span class="label">공급 계약금</span>
+                    <span class="label">분양 계약금 기납부금액</span>
                     <span class="value" id="contractOut">0</span>
                 </div>
                 <div class="sub-row">
-                    <span class="label">확장비 기납부액</span>
+                    <span class="label">확장비 기납부금액</span>
                     <span class="value" id="expOut">0</span>
                 </div>
                 <div class="sub-row">
-                    <span class="label">옵션비 기납부액</span>
+                    <span class="label">옵션비 기납부금액</span>
                     <span class="value" id="optOut">0</span>
                 </div>
             </div>
 
             <div class="footer-note">
-                * 위 결과는 입력하신 데이터를 바탕으로 계산된 추정치입니다. 실제 납부 일정 및 금액은 모집공고문 및 분양 사무실을 통해 다시 한번 확인하시기 바랍니다.
+                * 위 결과는 입력하신 데이터를 바탕으로 계산된 추정치입니다. 실제 납부 일정 및 금액은 모집공고문 및 분양 사무실을 통해 다시 한번 확인하시기 바랍니다. (인지세, 수수료등 기타 비용은 별도)
             </div>
         </div>
     </div>
